@@ -31,11 +31,13 @@ A simple travel planning assistant powered by an LLM, designed to provide natura
    ```
 
 4. **Create a .env file in the project root.**
-   Example:
+   - Example:
+      ```bash
       FLASK_SECRET_KEY=your-secret-key
       OPENWEATHERMAP_SECRET_KEY=your-weather-api-key
       LLAMA_MODEL="llama2"
       WEATHER_API_URL = "http://api.openweathermap.org/data/2.5/weather"
+      ```
 
 5. **Run the assistant**
    ```bash
