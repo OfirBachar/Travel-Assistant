@@ -45,4 +45,6 @@ A simple travel planning assistant powered by an LLM, designed to provide natura
    ```
 
 6. **Deactivate virtual environment (when done)**
+   ```bash
    deactive
+   ```
