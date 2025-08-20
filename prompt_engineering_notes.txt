@@ -1,0 +1,41 @@
+Brief Notes on Key Prompt Engineering Decisions:
+
+1. Intent-Based Architecture
+	Decision: Separate prompts for each intent (packing, destination, local_attractions, general)
+	Rationale: Different travel tasks need different reasoning patterns and constraints
+
+2. Chain-of-Thought Integration
+	Implementation: Explicit step-by-step reasoning in specialized prompts
+	Packing: 4 steps (destination → trip type → weather → essentials)
+	Attractions: 5 steps (identify location → weather conditions → categorize → select → format)
+	Benefit: Improves response quality and transparency
+
+3. Dynamic Context Injection
+	Method: Runtime injection of {location_context} and {weather_info}
+	Purpose: Real-time weather integration with graceful degradation when APIs fail
+
+4. Response Constraints
+	Approach: Embedded formatting rules and length limits in prompts
+	"Maximum 4 attractions total"
+	"Under 150 words"
+	Specific output templates
+	Result: Consistent, scannable responses
+
+5. Error Handling in Prompts
+	Strategy: Built-in uncertainty handling
+	"If unclear, ask for clarification"
+	"If weather unavailable: provide seasonal advice"
+	Impact: Reduces hallucination, increases user trust
+
+6. Conversation State Management
+	Implementation: Location persistence with change detection
+	location_changed flag prevents context re-establishment
+	"Continue with this location unless user specifies new one"
+	Benefit: Natural conversation flow
+
+7. Fallback Strategy
+	Layers:
+	Intent-specific prompts with full context
+	General prompt with partial context
+	Hardcoded fallback responses
+	Integration: Works with ResponseValidator for quality control
